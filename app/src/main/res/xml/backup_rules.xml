@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Alarms, timers and settings are device-local. Imported sound URIs are not portable between devices. -->
+    <exclude domain="database" path="modern_clock.db"/>
+    <exclude domain="database" path="modern_clock.db-wal"/>
+    <exclude domain="database" path="modern_clock.db-shm"/>
+</full-backup-content>

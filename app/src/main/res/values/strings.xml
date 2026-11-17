@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Modern Clock</string>
+    <string name="channel_alarm">Ringing alarms</string>
+    <string name="channel_alarm_desc">Shown while an alarm is ringing</string>
+    <string name="channel_timer">Timers</string>
+    <string name="channel_timer_desc">Shown when a timer finishes</string>
+    <string name="channel_missed">Missed alarms</string>
+    <string name="channel_missed_desc">Tells you about alarms that did not ring on time</string>
+    <string name="alarm">Alarm</string>
+    <string name="timer">Timer</string>
+    <string name="alarm_ringing">Alarm is ringing</string>
+    <string name="snooze_for">Snooze %1$d min</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="stop">Stop</string>
+    <string name="restart">Restart</string>
+    <string name="timer_finished">Timer finished</string>
+    <string name="missed_alarm">Missed alarm</string>
+    <string name="widget_digital">Digital clock</string>
+    <string name="widget_analog">Analog clock</string>
+    <string name="widget_date_clock">Date and clock</string>
+    <string name="widget_amoled">Minimal AMOLED clock</string>
+    <string name="widget_world">World clock</string>
+    <string name="widget_next_alarm">Next alarm</string>
+    <string name="widget_quick_alarm">Quick alarm</string>
+    <string name="widget_stopwatch">Stopwatch</string>
+    <string name="widget_timer">Timer</string>
+    <string name="widget_configure">Widget settings</string>
+</resources>
