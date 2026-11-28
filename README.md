@@ -23,6 +23,12 @@ Key decisions
 - Alarm audio uses `USAGE_ALARM`; foreground service type `mediaPlayback` only while ringing.
 - Clock/stopwatch/timer/world widgets use RemoteViews with platform TextClock/AnalogClock/Chronometer (self-updating, no polling). Next-alarm and quick-alarm widgets use Glance.
 
+## Versioning
+Semantic versioning: `versionName` MAJOR.MINOR.PATCH (new features → minor, fixes only → patch) and `versionCode` +1 on every delivered build, both in `app/build.gradle.kts`. Every release also needs a `Changelog.kt` entry (a unit test enforces it). Delivered archives are named `Clock_v<versionName>_build<versionCode>.zip`.
+
+## About screen (PatronHubDevs Android About Signature v1.1)
+Settings → About (`ui/settings/AboutScreen.kt`, logic in `core/about/`). Every value is read at runtime/build time (package ID from the Android context, version/build type from BuildConfig, Android version from `Build.VERSION`, ZXing/CameraX versions from the Gradle version catalog). The What's New text lives in `core/about/Changelog.kt`; **add an entry for every release** (a unit test fails otherwise). The product website is intentionally unset (`AboutConfig.PRODUCT_WEBSITE = null`) until PatronHubDevs assigns one; set it to the assigned `https://<product>.patronhubdevs.com` URL and the entry appears. No LibVLC entry (not used).
+
 ## Permissions
 | Permission | Why |
 |---|---|

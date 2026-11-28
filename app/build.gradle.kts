@@ -14,9 +14,13 @@ android {
         applicationId = "com.patronhubdevs.modernclock"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Bundled-library versions for About -> Technology, taken from the same version catalog that
+        // resolves the dependencies (ZXing and CameraX expose no runtime version API).
+        buildConfigField("String", "ZXING_VERSION", "\"${libs.versions.zxing.get()}\"")
+        buildConfigField("String", "CAMERAX_VERSION", "\"${libs.versions.camerax.get()}\"")
     }
 
     buildTypes {

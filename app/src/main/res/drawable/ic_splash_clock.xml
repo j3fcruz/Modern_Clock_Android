@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Startup-splash clock. 288dp canvas with everything inside the 192dp circle the system shows. Hands are drawn
+     pointing up and rotated about the centre so the animator can sweep them. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp" android:viewportWidth="288" android:viewportHeight="288">
+    <path android:fillColor="#1A2535" android:strokeColor="#3D5068" android:strokeWidth="8"
+        android:pathData="M144,144m-86,0a86,86 0,1 0,172 0a86,86 0,1 0,-172 0"/>
+    <path android:strokeColor="#E8EDF3" android:strokeWidth="5"
+        android:pathData="M144,68L144,78M144,210L144,220M210,144L220,144M68,144L78,144"/>
+    <group android:name="hour" android:pivotX="144" android:pivotY="144" android:rotation="303">
+        <path android:strokeColor="#F2F5F8" android:strokeWidth="8" android:strokeLineCap="round"
+            android:pathData="M144,154L144,96"/>
+    </group>
+    <group android:name="minute" android:pivotX="144" android:pivotY="144" android:rotation="53">
+        <path android:strokeColor="#3FA9F5" android:strokeWidth="6" android:strokeLineCap="round"
+            android:pathData="M144,156L144,79"/>
+    </group>
+    <path android:fillColor="#6B8CAE" android:pathData="M144,144m-8,0a8,8 0,1 0,16 0a8,8 0,1 0,-16 0"/>
+</vector>

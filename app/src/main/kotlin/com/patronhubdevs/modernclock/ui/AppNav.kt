@@ -37,6 +37,7 @@ import com.patronhubdevs.modernclock.ui.alarm.HistoryScreen
 import com.patronhubdevs.modernclock.ui.clock.BedsideScreen
 import com.patronhubdevs.modernclock.ui.clock.ClockScreen
 import com.patronhubdevs.modernclock.ui.customization.StudioScreen
+import com.patronhubdevs.modernclock.ui.settings.AboutScreen
 import com.patronhubdevs.modernclock.ui.settings.SettingsScreen
 import com.patronhubdevs.modernclock.ui.stopwatch.StopwatchScreen
 import com.patronhubdevs.modernclock.ui.timer.TimerScreen
@@ -45,7 +46,7 @@ import com.patronhubdevs.modernclock.ui.worldclock.WorldClockScreen
 object Routes {
     const val CLOCK = "clock"; const val ALARM = "alarm"; const val WORLD = "world"; const val STOPWATCH = "stopwatch"
     const val TIMER = "timer"; const val SETTINGS = "settings"; const val STUDIO = "studio"; const val BEDSIDE = "bedside"
-    const val HISTORY = "alarm/history"; const val EDIT = "alarm/edit/{id}"
+    const val HISTORY = "alarm/history"; const val EDIT = "alarm/edit/{id}"; const val ABOUT = "settings/about"
     fun edit(id: Long) = "alarm/edit/$id"
 }
 
@@ -96,7 +97,8 @@ fun AppNav(startRoute: String?, onRouteConsumed: () -> Unit) {
                 composable(Routes.WORLD) { WorldClockScreen() }
                 composable(Routes.STOPWATCH) { StopwatchScreen() }
                 composable(Routes.TIMER) { TimerScreen() }
-                composable(Routes.SETTINGS) { SettingsScreen() }
+                composable(Routes.SETTINGS) { SettingsScreen({ nav.navigate(Routes.ABOUT) }) }
+                composable(Routes.ABOUT) { AboutScreen({ nav.popBackStack() }) }
                 composable(Routes.STUDIO) { StudioScreen({ nav.popBackStack() }) }
                 composable(Routes.BEDSIDE) { BedsideScreen({ nav.popBackStack() }) }
             }

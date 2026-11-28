@@ -94,21 +94,20 @@ fun AlarmEditScreen(onClose: () -> Unit, vm: AlarmEditViewModel = hiltViewModel(
         ) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Dimens.sm)) {
                 TimePicker(timeState)
-                if (!ui.settings.use24Hour) {
-                    // Explicit AM/PM control (the built-in selector is small and easy to miss).
-                    val isPm = timeState.hour >= 12
-                    SingleChoiceSegmentedButtonRow {
-                        SegmentedButton(selected = !isPm, onClick = { if (isPm) timeState.hour = timeState.hour - 12 }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text("AM") }
-                        SegmentedButton(selected = isPm, onClick = { if (!isPm) timeState.hour = timeState.hour + 12 }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text("PM") }
-                    }
+                // Explicit AM/PM control, shown in both 12-hour and 24-hour mode (the built-in selector is small and
+                // easy to miss, and the 24-hour dial has none). It moves the hour by 12, so it stays in sync with the dial.
+                val isPm = timeState.hour >= 12
+                SingleChoiceSegmentedButtonRow {
+                    SegmentedButton(selected = !isPm, onClick = { if (isPm) timeState.hour = timeState.hour - 12 }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text("AM") }
+                    SegmentedButton(selected = isPm, onClick = { if (!isPm) timeState.hour = timeState.hour + 12 }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text("PM") }
                 }
-                // Plain-language summary: unambiguous 12h time with AM/PM (or 24h) and the time until it rings.
+                // Plain-language summary: time with AM/PM (24-hour mode shows e.g. "18:43 PM") and the time until it rings.
                 val summary = remember(timeState.hour, timeState.minute, ui.settings.use24Hour) {
                     val zone = java.time.ZoneId.systemDefault()
                     val now = java.time.ZonedDateTime.now(zone)
                     var at = now.toLocalDate().atTime(timeState.hour, timeState.minute).atZone(zone)
                     if (!at.isAfter(now)) at = now.toLocalDate().plusDays(1).atTime(timeState.hour, timeState.minute).atZone(zone)
-                    val fmt = if (ui.settings.use24Hour) "HH:mm" else "h:mm a"
+                    val fmt = if (ui.settings.use24Hour) "HH:mm a" else "h:mm a"
                     val day = if (at.toLocalDate() == now.toLocalDate()) "today" else "tomorrow"
                     "${at.format(java.time.format.DateTimeFormatter.ofPattern(fmt, java.util.Locale.getDefault()))} $day · " +
                         com.patronhubdevs.modernclock.core.time.ClockFormat.untilText(now.toInstant(), at.toInstant())
